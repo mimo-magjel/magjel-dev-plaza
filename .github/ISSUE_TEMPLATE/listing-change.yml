@@ -1,0 +1,45 @@
+name: 申请下架 / 更正已收录条目
+description: 已收录条目的作者可以在这里申请下架；遇到其他权利问题也可以提交。
+title: "[条目变更] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ### 我们尊重作者的决定
+
+        - 仓库所有者或原投稿人可以**自动下架**自己的条目，提交后机器人会处理。
+        - 只是要更新名称、简介、标签或链接？不必用这个表单——直接重新提交一次「提交项目」表单即可，同仓库会自动更新。
+        - 权利投诉会先由维护者跟进；有争议时我们会先把条目下架再核实。详见 `OWNERSHIP.md`。
+  - type: dropdown
+    id: request_type
+    attributes:
+      label: 申请类型
+      options:
+        - 下架收录条目
+        - 其他权利问题
+    validations:
+      required: true
+  - type: input
+    id: repo_url
+    attributes:
+      label: 项目仓库
+      description: 已收录条目的 GitHub 仓库首页链接，例如 https://github.com/owner/repo
+      placeholder: https://github.com/owner/repo
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: 补充说明
+      description: 可选。下架可以留空；其他权利问题请写清情况和诉求。
+      placeholder: 请说明你遇到的情况
+      render: text
+    validations:
+      required: false
+  - type: checkboxes
+    id: identity_confirm
+    attributes:
+      label: 身份确认
+      options:
+        - label: 我是该仓库的所有者或原投稿人，或已获得作者授权来提交此申请。
+          required: true

@@ -1,0 +1,17 @@
+{
+  "name": "innovation-board",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "A community bulletin board where authors keep every right to their own projects.",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test",
+    "validate": "node scripts/validate.mjs",
+    "build": "node scripts/build-board.mjs",
+    "check": "node scripts/build-board.mjs --check && node scripts/validate.mjs",
+    "rename": "node scripts/rename.mjs"
+  }
+}

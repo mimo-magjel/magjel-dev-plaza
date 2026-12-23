@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>创新公告板 · 把作品贴出来，把权利留给自己</title>
+    <meta
+      name="description"
+      content="一个由作者自主投稿、只登记作品信息的原创项目公告板。项目及全部权利，始终归作者所有。"
+    />
+    <meta name="theme-color" content="#14211b" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#board">跳到项目列表</a>
+
+    <header class="masthead">
+      <div class="wrap masthead-inner">
+        <div class="topline">
+          <span class="brand-mark" aria-hidden="true">IB</span>
+          <p class="eyebrow">作者所有 · 社区展示</p>
+          <p class="topline-note">AUTHOR-OWNED, COMMUNITY-SHOWN</p>
+        </div>
+
+        <h1 id="site-name">创新公告板</h1>
+        <p class="tagline" id="site-tagline">把作品贴出来，把权利留给自己。</p>
+        <p class="lede" id="site-description">
+          一个由作者自主投稿、只登记作品信息的原创项目公告板。项目及全部权利，始终归作者所有。
+        </p>
+
+        <div class="actions">
+          <a class="btn btn-solid" data-link="submit" href="#" target="_blank" rel="noopener noreferrer">
+            提交一个项目 <span aria-hidden="true">↗</span>
+          </a>
+          <a class="btn btn-ghost" data-link="repo" href="#" target="_blank" rel="noopener noreferrer">
+            在 GitHub 上查看
+          </a>
+        </div>
+
+        <dl class="stats" aria-label="公告板概况">
+          <div>
+            <dt>已收录</dt>
+            <dd><span id="stat-projects" data-stat="projects">—</span> 个项目</dd>
+          </div>
+          <div>
+            <dt>创作者</dt>
+            <dd><span id="stat-authors" data-stat="authors">—</span> 位</dd>
+          </div>
+          <div>
+            <dt>标签</dt>
+            <dd><span id="stat-tags" data-stat="tags">—</span> 个</dd>
+          </div>
+          <div class="stats-note">
+            <dt>所有权</dt>
+            <dd>始终归作者</dd>
+          </div>
+        </dl>
+      </div>
+    </header>
+
+    <main class="wrap" id="board">
+      <section class="board-head" aria-labelledby="board-title">
+        <div>
+          <p class="kicker">THE BOARD</p>
+          <h2 id="board-title">公告板</h2>
+          <p class="section-note">
+            每条记录只放作品信息与链接。代码留在作者自己的仓库，权利也一样。
+          </p>
+        </div>
+
+        <label class="search">
+          <span class="visually-hidden">搜索项目、简介或作者</span>
+          <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none">
+            <circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2" />
+            <path d="m16.5 16.5 4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+          </svg>
+          <input id="search" type="search" placeholder="搜索项目、简介、作者…" autocomplete="off" />
+        </label>
+      </section>
+
+      <div class="filters" id="tag-filters" role="group" aria-label="按标签筛选"></div>
+
+      <div class="result-row">
+        <p class="result-count" id="result-count" aria-live="polite"></p>
+        <label class="sort">
+          <span>排序</span>
+          <select id="sort">
+            <option value="newest">最新收录</option>
+            <option value="oldest">最早收录</option>
+            <option value="name">按名称</option>
+          </select>
+        </label>
+      </div>
+
+      <section class="grid" id="projects" aria-label="项目列表"></section>
+
+      <div class="state" id="state-loading" aria-live="polite">
+        <span class="spinner" aria-hidden="true"></span>
+        正在加载公告板…
+      </div>
+
+      <div class="state" id="state-error" hidden>
+        公告板数据加载失败。请刷新页面，或直接到
+        <a data-link="board" href="#" target="_blank" rel="noopener noreferrer">GitHub 上的 Markdown 公告板</a>
+        查看。
+      </div>
+
+      <div class="state state-empty" id="state-empty" hidden></div>
+    </main>
+
+    <footer class="footer">
+      <div class="wrap footer-inner">
+        <div class="footer-brand">
+          <p class="footer-title" id="footer-name">创新公告板</p>
+          <p class="footer-line">项目归作者，社区只负责被看见。</p>
+        </div>
+        <nav class="footer-nav" aria-label="相关链接">
+          <a data-link="board" href="#">Markdown 公告板</a>
+          <a data-link="ownership" href="#">权利声明</a>
+          <a data-link="contributing" href="#">投稿指南</a>
+          <a data-link="change" href="#">申请下架</a>
+          <a data-link="license" href="#">MIT License</a>
+        </nav>
+      </div>
+      <div class="wrap footer-base">
+        <p>
+          本社区只获得展示条目信息的有限、可撤回许可；不复制项目代码、不改变项目许可证、不要求著作权转让。
+        </p>
+        <p class="footer-small">社区脚本与页面：MIT · 收录的条目与项目权利归各作者</p>
+      </div>
+    </footer>
+
+    <noscript>
+      <p class="noscript">
+        这个公告板页面需要 JavaScript 才能显示项目卡片。你也可以直接阅读
+        <a data-link="board" href="#">BOARD.md</a>。
+      </p>
+    </noscript>
+
+    <script src="app.js" defer></script>
+  </body>
+</html>

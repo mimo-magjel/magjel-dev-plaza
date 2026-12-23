@@ -1,0 +1,99 @@
+name: 提交项目
+description: 把你的原创项目贴到创新公告板上。项目与全部权利仍归你所有。
+title: "[项目] "
+labels:
+  - submission
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ### 提交前请先读这三点
+
+        - 这里只收录**作品信息与链接**：不会复制你的代码，也不改变你的许可证。
+        - **项目所有权 100% 归你。** 提交不构成任何著作权转让，只是允许社区把这条信息展示出来。详见仓库中的 `OWNERSHIP.md`（权利声明）。
+        - 收录后你可以随时申请更正或下架。
+
+        带 `*` 的字段为必填。
+  - type: input
+    id: name
+    attributes:
+      label: 项目名称
+      description: 2–60 个字符。
+      placeholder: 例如：会自己写周报的桌面小工具
+    validations:
+      required: true
+  - type: input
+    id: repo_url
+    attributes:
+      label: 项目仓库
+      description: 公开 GitHub 仓库的首页链接，例如 https://github.com/owner/repo
+      placeholder: https://github.com/owner/repo
+    validations:
+      required: true
+  - type: input
+    id: tagline
+    attributes:
+      label: 一句话介绍
+      description: 4–80 个字符，说清它是什么、为什么有意思。
+      placeholder: 一句话让路过的人停一下
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: 详细介绍
+      description: 10–2000 个字符，可用换行分段。可以写灵感来源、使用场景、和别的项目有什么不同。
+      placeholder: 它是做什么的？适合谁？怎么用？
+      render: text
+    validations:
+      required: true
+  - type: input
+    id: author
+    attributes:
+      label: 作者 GitHub 账号
+      description: 填作者的 GitHub 用户名，不需要写 @。
+      placeholder: octocat
+    validations:
+      required: true
+  - type: dropdown
+    id: tags
+    attributes:
+      label: 标签
+      description: 最多选 3 个。
+      multiple: true
+      options:
+        - AI 与机器学习
+        - 开发者工具
+        - 硬件与机器人
+        - 科学计算
+        - 设计与人机交互
+        - 学习与教育
+        - 其他
+    validations:
+      required: true
+  - type: input
+    id: license
+    attributes:
+      label: 项目许可证
+      description: 以项目仓库中的许可为准；如果不开放源代码，请写「保留所有权利」。
+      placeholder: MIT / Apache-2.0 / 保留所有权利
+    validations:
+      required: true
+  - type: input
+    id: homepage
+    attributes:
+      label: 主页或演示链接
+      description: 可选。https:// 开头，例如演示视频、项目主页。
+      placeholder: https://example.com
+    validations:
+      required: false
+  - type: checkboxes
+    id: ownership_confirm
+    attributes:
+      label: 原创与展示授权
+      description: 两项都必须勾选。它们不涉及任何著作权转让。
+      options:
+        - label: 我是该项目的作者，或已获得作者的明确授权来提交。
+          required: true
+        - label: 我同意社区仅为展示本条信息而发布上述内容；这不转让任何项目权利。
+          required: true

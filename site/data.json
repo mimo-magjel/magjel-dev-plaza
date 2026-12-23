@@ -1,0 +1,29 @@
+{
+  "site": {
+    "name": "创新公告板",
+    "tagline": "把作品贴出来，把权利留给自己。",
+    "description": "一个由作者自主投稿、只登记作品信息的原创项目公告板。项目及全部权利，始终归作者所有。",
+    "repository": "https://github.com/mimo-magjel/magjel-dev-plaza",
+    "links": {
+      "repo": "https://github.com/mimo-magjel/magjel-dev-plaza",
+      "issues": "https://github.com/mimo-magjel/magjel-dev-plaza/issues",
+      "submit": "https://github.com/mimo-magjel/magjel-dev-plaza/issues/new?template=project-submission.yml",
+      "change": "https://github.com/mimo-magjel/magjel-dev-plaza/issues/new?template=listing-change.yml",
+      "ownership": "https://github.com/mimo-magjel/magjel-dev-plaza/blob/main/OWNERSHIP.md",
+      "contributing": "https://github.com/mimo-magjel/magjel-dev-plaza/blob/main/CONTRIBUTING.md",
+      "license": "https://github.com/mimo-magjel/magjel-dev-plaza/blob/main/LICENSE",
+      "board": "https://github.com/mimo-magjel/magjel-dev-plaza/blob/main/BOARD.md",
+      "site": "https://mimo-magjel.github.io/magjel-dev-plaza/"
+    }
+  },
+  "tags": [
+    "AI 与机器学习",
+    "开发者工具",
+    "硬件与机器人",
+    "科学计算",
+    "设计与人机交互",
+    "学习与教育",
+    "其他"
+  ],
+  "projects": []
+}
