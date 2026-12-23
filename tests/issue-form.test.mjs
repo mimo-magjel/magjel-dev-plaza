@@ -44,6 +44,19 @@ test('handles CRLF, extra blank lines and multi-line descriptions', () => {
   assert.match(parsed.description, /第三段/);
 });
 
+test('unwraps the code fence GitHub adds to a render:text textarea', () => {
+  const description =
+    'Tiny Notes 是一个本地优先的便签工具，帮你把零散想法收成一张张清楚的小卡片。';
+  const fenced = parseSubmissionIssue(
+    submissionBody({ [SUBMISSION_LABELS.description]: `\`\`\`text\n${description}\n\`\`\`` }),
+  );
+  assert.equal(fenced.description, description);
+  assert.equal(
+    parseSubmissionIssue(submissionBody()).description,
+    'Tiny Notes 是一个本地优先的便签工具，帮你把零散想法收成一张张清楚的小卡片。',
+  );
+});
+
 test('recognises a multi-select dropdown in comma or list form', () => {
   assert.deepEqual(parseListAnswer('开发者工具, 其他'), ['开发者工具', '其他']);
   assert.deepEqual(parseListAnswer('- 开发者工具\n- `其他`'), ['开发者工具', '其他']);

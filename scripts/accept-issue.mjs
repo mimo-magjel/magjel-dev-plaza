@@ -283,7 +283,6 @@ async function handleSubmission() {
     } else {
       if (repo.private) errors.push('该仓库是私密的；公告板只收录公开仓库。');
       if (repo.disabled) errors.push('该仓库已被 GitHub 禁用，无法收录。');
-      if (repo.size === 0) errors.push('这个仓库看起来是空的，请先放入项目代码或说明。');
     }
   }
 

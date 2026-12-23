@@ -114,6 +114,16 @@ export function parseListAnswer(text) {
   return items;
 }
 
+/**
+ * GitHub renders a textarea with `render: text` as a fenced code block.
+ * Undo that wrapper so the stored, displayed description is the author's text.
+ */
+export function stripOuterCodeFence(text) {
+  const value = normalizeNewlines(text).trim();
+  const match = value.match(/^```[^\n]*\n([\s\S]*?)\n```$/);
+  return match ? match[1].trim() : value;
+}
+
 export function parseSubmissionIssue(body) {
   const sections = parseSections(body);
   const get = (label) => sections[label] ?? '';
@@ -121,7 +131,7 @@ export function parseSubmissionIssue(body) {
     name: get(SUBMISSION_LABELS.name).trim(),
     repoUrl: get(SUBMISSION_LABELS.repo).trim(),
     tagline: get(SUBMISSION_LABELS.tagline).trim(),
-    description: get(SUBMISSION_LABELS.description),
+    description: stripOuterCodeFence(get(SUBMISSION_LABELS.description)),
     author: get(SUBMISSION_LABELS.author).trim(),
     tags: parseListAnswer(get(SUBMISSION_LABELS.tags)),
     license: get(SUBMISSION_LABELS.license).trim(),

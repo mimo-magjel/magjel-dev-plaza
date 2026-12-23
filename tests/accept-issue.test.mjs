@@ -300,6 +300,8 @@ test('accepts a valid submission: writes project, builds board, commits/pushes, 
   const workspace = makeWorkspace(t);
   const fake = await fakeGitHub(t);
   fake.state.pages = { html_url: 'https://mimo-magjel.github.io/magjel-dev-plaza/' };
+  // GitHub's API can still report size 0 for a freshly pushed repo; never reject on it.
+  fake.state.repos.get('alice/tiny-notes').size = 0;
 
   const result = await runAccept(workspace, fake);
   assert.match(result.stdout, /已处理 alice\/tiny-notes/);
