@@ -16,6 +16,7 @@ import { promisify } from 'node:util';
 import {
   cpSync,
   existsSync,
+  readdirSync,
   mkdirSync,
   mkdtempSync,
   readFileSync,
@@ -51,6 +52,18 @@ function makeWorkspace(t) {
       return !parts.includes('.git') && !parts.includes('node_modules');
     },
   });
+
+  // Every e2e test starts from an empty registry. The real repository may
+  // already contain listings; assertions like “1 project” must not depend on it.
+  const projectsDir = path.join(dir, 'projects');
+  for (const name of readdirSync(projectsDir)) {
+    if (name.endsWith('.json')) rmSync(path.join(projectsDir, name), { force: true });
+  }
+  execFileSync(process.execPath, [path.join(dir, 'scripts', 'build-board.mjs')], {
+    cwd: dir,
+    encoding: 'utf8',
+  });
+
   mkdirSync(bare);
   git(bare, ['init', '--bare', '--initial-branch=main']);
   git(dir, ['init', '-b', 'main']);
