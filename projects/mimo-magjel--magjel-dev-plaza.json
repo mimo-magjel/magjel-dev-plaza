@@ -1,0 +1,15 @@
+{
+  "repo": "mimo-magjel/magjel-dev-plaza",
+  "name": "Magjel Dev Plaza 创新公告板",
+  "tagline": "把作品贴出来，把权利留给自己的作者项目公告板。",
+  "description": "Magjel Dev Plaza（创新公告板）是一个由 GitHub Issues 驱动的社区项目索引：作者提交自己的公开仓库，机器人校验后自动生成 README、BOARD.md 和 GitHub Pages 公告板。项目代码与全部权利始终留在作者自己的仓库。",
+  "author": "mimo-magjel",
+  "tags": [
+    "开发者工具"
+  ],
+  "license": "MIT",
+  "homepage": "https://mimo-magjel.github.io/magjel-dev-plaza/",
+  "added_at": "2026-12-23",
+  "issue": "https://github.com/mimo-magjel/magjel-dev-plaza/issues/1",
+  "submitted_by": "mimo-magjel"
+}

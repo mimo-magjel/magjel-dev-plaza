@@ -15,9 +15,11 @@
 ## 📌 最新收录
 
 <!-- BOARD:START -->
-_还没有收录项目——[来投第一个](https://github.com/mimo-magjel/magjel-dev-plaza/issues/new?template=project-submission.yml)。_
+| 项目 | 一句话介绍 | 作者 | 标签 |
+| --- | --- | --- | --- |
+| **[Magjel Dev Plaza 创新公告板](https://github.com/mimo-magjel/magjel-dev-plaza)** | 把作品贴出来，把权利留给自己的作者项目公告板。 | [@mimo-magjel](https://github.com/mimo-magjel) | 开发者工具 |
 
-公告板共 **0** 个项目。
+共 **1** 个项目 · [查看完整公告板](https://github.com/mimo-magjel/magjel-dev-plaza/blob/main/BOARD.md) · [网页版公告板](https://mimo-magjel.github.io/magjel-dev-plaza/) · [提交项目](https://github.com/mimo-magjel/magjel-dev-plaza/issues/new?template=project-submission.yml)
 <!-- BOARD:END -->
 
 ## 这个社区是什么
